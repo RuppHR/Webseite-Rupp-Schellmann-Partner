@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Journal – Rupp Schellmann + Partner | Insights aus Executive Search &amp; Bau/Immobilien</title>
+  <meta name="description" content="Fachbeiträge und Perspektiven aus Executive Search, der Bau- und Immobilienbranche und dem DACH-Raum. Von Rupp Schellmann + Partner."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300;9..144,400;9..144,500;9..144,600&family=Syne:wght@400;500;600;700&family=Syne+Mono&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0b0d12; --ink-2: #12151c; --ink-3: #1a1e26;
+      --paper: #eae5da; --paper-2: rgba(234, 229, 218, 0.62); --paper-3: rgba(234, 229, 218, 0.32);
+      --gold: #f2585d; --gold-soft: rgba(242, 88, 93, 0.55);
+      --hairline: rgba(234, 229, 218, 0.12); --hairline-strong: rgba(234, 229, 218, 0.28);
+      --f-display: 'Fraunces', Georgia, serif;
+      --f-body: 'Syne', -apple-system, system-ui, sans-serif;
+      --f-mono: 'Syne Mono', 'Menlo', monospace;
+      --ease: cubic-bezier(.2, .8, .2, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--f-body); background: var(--ink); color: var(--paper); overflow-x: hidden; line-height: 1.55; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+    a { color: inherit; text-decoration: none; }
+
+    body::after {
+      content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 300;
+      opacity: .08; mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");
+    }
+
+    /* NAV */
+    #nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1.4rem 3rem; transition: padding .4s var(--ease), background .4s var(--ease), backdrop-filter .4s var(--ease); }
+    #nav.scrolled { padding: .9rem 3rem; background: rgba(11, 13, 18, 0.72); backdrop-filter: blur(18px) saturate(140%); border-bottom: 1px solid var(--hairline); }
+    .logo { font-family: var(--f-body); font-size: 12px; font-weight: 700; letter-spacing: .28em; text-transform: uppercase; color: var(--paper); }
+    .logo em { font-family: var(--f-display); font-style: italic; font-weight: 400; color: var(--gold); text-transform: none; letter-spacing: 0; font-size: 14px; padding: 0 .25em; display: inline-block; vertical-align: middle; line-height: 1; transform: translateY(-2px); }
+    .nav-menu { display: flex; gap: 2.2rem; list-style: none; align-items: center; }
+    .nav-menu a { font-size: 10.5px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: var(--paper-2); transition: color .3s var(--ease); }
+    .nav-menu a:hover { color: var(--paper); }
+    .nav-menu a.active { color: var(--gold); }
+    .nav-cta { padding: .55rem 1.2rem; border: 1px solid var(--paper-3); color: var(--paper) !important; transition: background .3s var(--ease), border-color .3s var(--ease); }
+    .nav-cta:hover { background: var(--paper); color: var(--ink) !important; border-color: var(--paper); }
+    #burger { display: none; background: none; border: 0; flex-direction: column; gap: 5px; cursor: pointer; }
+    #burger span { width: 22px; height: 1px; background: var(--paper); transition: transform .3s, opacity .3s; }
+    #burger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    #burger.open span:nth-child(2) { opacity: 0; }
+    #burger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+    /* HERO */
+    #hero { padding: 9rem 3rem 4rem; border-bottom: 1px solid var(--hairline); }
+    .hero-inner { max-width: 1400px; margin: 0 auto; }
+    .hero-eyebrow { display: inline-flex; align-items: center; gap: 1rem; font-family: var(--f-mono); font-size: 11px; letter-spacing: .2em; color: var(--gold); margin-bottom: 1.4rem; text-transform: uppercase; }
+    .hero-eyebrow::before { content: ''; width: 30px; height: 1px; background: var(--gold); }
+    .hero-title { font-family: var(--f-display); font-weight: 300; font-size: clamp(44px, 6vw, 84px); line-height: 0.98; letter-spacing: -.03em; color: var(--paper); font-variation-settings: "opsz" 144; margin-bottom: 1.5rem; }
+    .hero-title em { font-style: italic; font-weight: 400; color: var(--gold); font-variation-settings: "opsz" 144, "SOFT" 100; }
+    .hero-sub { font-size: 15.5px; line-height: 1.75; color: var(--paper-2); max-width: 640px; font-weight: 400; }
+
+    /* FILTER */
+    #filter { background: var(--ink-2); padding: 2.5rem 3rem; border-bottom: 1px solid var(--hairline); }
+    .filter-inner { max-width: 1400px; margin: 0 auto; display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+    .filter-label { font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .28em; color: var(--gold); text-transform: uppercase; margin-right: .8rem; }
+    .filter-btn {
+      font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .18em;
+      text-transform: uppercase; padding: .55rem 1.2rem;
+      background: transparent; border: 1px solid var(--hairline-strong);
+      color: var(--paper-2); cursor: pointer; transition: all .25s var(--ease);
+    }
+    .filter-btn:hover { color: var(--paper); border-color: var(--paper); }
+    .filter-btn.active { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+
+    /* GRID */
+    #grid { background: var(--ink); padding: 5rem 3rem; }
+    .grid-inner { max-width: 1400px; margin: 0 auto; }
+    .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+    .blog-card { display: flex; flex-direction: column; transition: transform .35s var(--ease); }
+    .blog-card:hover { transform: translateY(-4px); }
+    .blog-card.hidden { display: none; }
+    .blog-cover {
+      position: relative; aspect-ratio: 4/3;
+      background-size: cover; background-position: center;
+      background-color: var(--ink-2); overflow: hidden;
+    }
+    .blog-cover::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(11,13,18,.35) 0%, rgba(11,13,18,.85) 100%);
+      transition: opacity .4s var(--ease);
+    }
+    .blog-card:hover .blog-cover::before { opacity: .7; }
+    .blog-cover-cat {
+      position: absolute; bottom: 1rem; left: 1rem; z-index: 2;
+      font-family: var(--f-mono); font-size: 10.5px;
+      letter-spacing: .22em; text-transform: uppercase;
+      color: var(--gold);
+      padding: .4rem .8rem;
+      background: rgba(11,13,18,.6); backdrop-filter: blur(6px);
+      border: 1px solid var(--gold-soft);
+    }
+    .blog-card-body { padding: 1.6rem 0 0; display: flex; flex-direction: column; flex: 1; }
+    .blog-card-meta { font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); margin-bottom: .9rem; }
+    .blog-card-title {
+      font-family: var(--f-display); font-weight: 400;
+      font-size: 20px; line-height: 1.3; letter-spacing: -.01em;
+      color: var(--paper); margin-bottom: 1rem;
+      font-variation-settings: "opsz" 60;
+    }
+    .blog-card-excerpt { font-size: 14px; line-height: 1.65; color: var(--paper-2); flex: 1; }
+    .blog-card-read { margin-top: 1.2rem; font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); transition: color .3s; }
+    .blog-card:hover .blog-card-read { color: var(--paper); }
+
+    /* ARTIKEL VOLLTEXT */
+    #articles { background: var(--ink-2); padding: 6rem 3rem; }
+    .articles-inner { max-width: 820px; margin: 0 auto; }
+    .article { padding: 4rem 0; border-bottom: 1px solid var(--hairline); scroll-margin-top: 100px; }
+    .article:first-child { padding-top: 0; }
+    .article:last-child { border-bottom: 0; }
+    .article-head { display: flex; gap: 1.5rem; align-items: center; margin-bottom: 1.5rem; }
+    .article-cat { font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .28em; color: var(--gold); text-transform: uppercase; padding: .3rem .8rem; border: 1px solid var(--gold-soft); }
+    .article-meta { font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .18em; color: var(--paper-3); text-transform: uppercase; }
+    .article-title {
+      font-family: var(--f-display); font-weight: 300;
+      font-size: clamp(28px, 3.6vw, 44px); line-height: 1.1; letter-spacing: -.02em;
+      color: var(--paper); margin-bottom: 2rem;
+      font-variation-settings: "opsz" 144;
+    }
+    .article-body p { font-size: 15.5px; line-height: 1.85; color: var(--paper-2); margin-bottom: 1.3rem; }
+    .article-body p:last-child { margin-bottom: 0; }
+    .article-body strong { color: var(--paper); font-weight: 600; }
+    .article-body h3 { font-family: var(--f-display); font-weight: 400; font-size: 22px; letter-spacing: -.01em; color: var(--paper); margin: 2.5rem 0 1rem; font-variation-settings: "opsz" 60; }
+    .article-body ul { margin: 1rem 0 1.4rem 1.4rem; }
+    .article-body li { font-size: 15.5px; line-height: 1.85; color: var(--paper-2); margin-bottom: .6rem; }
+    .article-quote {
+      font-family: var(--f-display); font-weight: 400; font-style: italic;
+      font-size: clamp(18px, 2.2vw, 24px); line-height: 1.5;
+      color: var(--paper); margin: 2rem 0;
+      padding: 1.5rem 0 1.5rem 2rem;
+      border-left: 2px solid var(--gold);
+      font-variation-settings: "opsz" 60, "SOFT" 100;
+    }
+    .article-back { display: inline-flex; align-items: center; gap: .5rem; margin-top: 2.5rem; font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .22em; color: var(--gold); text-transform: uppercase; border-bottom: 1px solid var(--gold-soft); padding-bottom: 3px; transition: color .3s, border-color .3s; }
+    .article-back:hover { color: var(--paper); border-color: var(--paper); }
+
+    /* CTA */
+    #cta { background: var(--ink); padding: 6rem 3rem; text-align: center; border-top: 1px solid var(--hairline); }
+    .cta-inner { max-width: 800px; margin: 0 auto; }
+    .cta-eyebrow { display: inline-flex; align-items: center; gap: .8rem; font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .28em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.4rem; }
+    .cta-eyebrow::before, .cta-eyebrow::after { content: ''; width: 24px; height: 1px; background: var(--gold); }
+    .cta-headline { font-family: var(--f-display); font-weight: 300; font-size: clamp(30px, 3.8vw, 48px); line-height: 1.08; letter-spacing: -.02em; color: var(--paper); margin-bottom: 1.5rem; font-variation-settings: "opsz" 144; }
+    .cta-headline em { font-style: italic; color: var(--gold); font-variation-settings: "opsz" 144, "SOFT" 100; }
+    .cta-lead { font-size: 15px; line-height: 1.75; color: var(--paper-2); max-width: 560px; margin: 0 auto 2.5rem; }
+    .btn-primary { display: inline-flex; align-items: center; gap: .8rem; padding: 1.1rem 1.8rem; background: var(--paper); color: var(--ink); font-size: 11px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; transition: background .3s var(--ease); font-family: var(--f-body); }
+    .btn-primary:hover { background: var(--gold); }
+
+    /* FOOTER */
+    footer { background: var(--ink); padding: 3rem; border-top: 1px solid var(--hairline); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 2rem; }
+    .foot-logo { font-family: var(--f-body); font-size: 11px; font-weight: 700; letter-spacing: .28em; text-transform: uppercase; }
+    .foot-logo em { font-family: var(--f-display); font-style: italic; color: var(--gold); text-transform: none; letter-spacing: 0; font-size: 13px; padding: 0 .25em; display: inline-block; vertical-align: middle; line-height: 1; transform: translateY(-1px); }
+    .foot-copy { font-family: var(--f-mono); font-size: 10px; letter-spacing: .15em; color: var(--paper-3); text-transform: uppercase; text-align: center; }
+    .foot-links { display: flex; gap: 1.5rem; justify-content: flex-end; }
+    .foot-links a { font-family: var(--f-mono); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--paper-3); transition: color .3s var(--ease); }
+    .foot-links a:hover { color: var(--paper); }
+
+    /* Blog-Cover-Bilder */
+    .blog-cover.img-bauindustrie { background-image: url('https://images.pexels.com/photos/159306/construction-site-build-construction-work-159306.jpeg?auto=compress&cs=tinysrgb&w=800'); }
+    .blog-cover.img-dach { background-image: url('https://images.pexels.com/photos/3184360/pexels-photo-3184360.jpeg?auto=compress&cs=tinysrgb&w=800'); }
+    .blog-cover.img-immobilien { background-image: url('https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg?auto=compress&cs=tinysrgb&w=800'); }
+    .blog-cover.img-international { background-image: url('https://images.pexels.com/photos/2422294/pexels-photo-2422294.jpeg?auto=compress&cs=tinysrgb&w=800'); }
+    .blog-cover.img-mittelstand { background-image: url('https://images.pexels.com/photos/3862627/pexels-photo-3862627.jpeg?auto=compress&cs=tinysrgb&w=800'); }
+    .blog-cover.img-projektentwicklung { background-image: url('https://images.pexels.com/photos/834892/pexels-photo-834892.jpeg?auto=compress&cs=tinysrgb&w=800'); }
+    .blog-cover.img-diskretion { background-image: url('https://images.pexels.com/photos/3760067/pexels-photo-3760067.jpeg?auto=compress&cs=tinysrgb&w=800'); }
+    .blog-cover.img-esg { background-image: url('https://images.pexels.com/photos/1108572/pexels-photo-1108572.jpeg?auto=compress&cs=tinysrgb&w=800'); }
+    .blog-cover.img-interim { background-image: url('https://images.pexels.com/photos/3184339/pexels-photo-3184339.jpeg?auto=compress&cs=tinysrgb&w=800'); }
+
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 1.1s var(--ease), transform 1.1s var(--ease); }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+
+    @media (max-width: 1024px) {
+      #nav { padding: 1.2rem 2rem; }
+      #nav.scrolled { padding: .8rem 2rem; }
+      #hero, #filter, #grid, #articles, #cta { padding-left: 2rem; padding-right: 2rem; }
+      #hero { padding-top: 7rem; }
+      .blog-grid { grid-template-columns: 1fr 1fr; }
+      #articles { padding: 4rem 2rem; }
+      .article { padding: 3rem 0; }
+      footer { grid-template-columns: 1fr; text-align: center; gap: 1.2rem; }
+      .foot-links { justify-content: center; }
+    }
+    @media (max-width: 720px) {
+      .nav-menu { display: none; flex-direction: column; gap: 0; position: absolute; top: 100%; left: 0; right: 0; background: rgba(11,13,18,.96); backdrop-filter: blur(14px); border-bottom: 1px solid var(--hairline); }
+      .nav-menu.open { display: flex; }
+      .nav-menu li { width: 100%; text-align: center; }
+      .nav-menu li a { display: block; padding: 1.2rem 1.5rem; border-bottom: 1px solid var(--hairline); }
+      #burger { display: flex; }
+      #hero { padding: 6rem 1.5rem 3rem; }
+      .blog-grid { grid-template-columns: 1fr; }
+    }
+  
+    /* Logo · Rupp Schellmann + Partner */
+    .logo, .foot-logo { font-family: 'Jost', var(--f-body); font-weight: 500; letter-spacing: .01em; text-transform: none; color: var(--paper); white-space: nowrap; }
+    .logo { font-size: 19px; }
+    .foot-logo { font-size: 16px; }
+    .logo em, .foot-logo em { font-family: 'Jost', var(--f-body); font-style: normal; font-weight: 400; color: var(--gold); font-size: 1em; padding: 0 .28em; display: inline; vertical-align: baseline; transform: none; letter-spacing: 0; line-height: inherit; }
+  </style>
+</head>
+<body id="top">
+
+<nav id="nav">
+  <a class="logo" href="index.html">Rupp Schellmann<em>+</em>Partner</a>
+  <button id="burger" aria-label="Menü"><span></span><span></span><span></span></button>
+  <ul class="nav-menu" id="nav-menu">
+    <li><a href="index.html#ueber">Über</a></li>
+    <li><a href="index.html#leistungen">Leistungen</a></li>
+    <li><a href="index.html#prozess">Prozess</a></li>
+    <li><a href="index.html#team">Team</a></li>
+    <li><a href="blog.html" class="active">Journal</a></li>
+    <li><a href="jobs.html">Jobs</a></li>
+    <li><a href="index.html#kontakt" class="nav-cta">Kontakt</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="hero-inner reveal">
+    <div class="hero-eyebrow">Journal · Insights · Analysen</div>
+    <h1 class="hero-title">Perspektiven für<br><em>Führung &amp; Talent.</em></h1>
+    <p class="hero-sub">
+      Fachbeiträge, Marktanalysen und Praxiseinblicke aus dem Executive Search im DACH-Raum, der Bau- und Immobilienbranche und der internationalen Personalberatung. Diskret, fundiert, mit klarem Blick auf das, was Unternehmen heute bewegt.
+    </p>
+  </div>
+</section>
+
+<section id="filter">
+  <div class="filter-inner">
+    <span class="filter-label">Themen</span>
+    <button class="filter-btn active" data-filter="all">Alle Beiträge</button>
+    <button class="filter-btn" data-filter="bau-immo">Bau &amp; Immobilien</button>
+    <button class="filter-btn" data-filter="executive-search">Executive Search</button>
+    <button class="filter-btn" data-filter="branche">Branchenaktuelles</button>
+  </div>
+</section>
+
+<section id="grid">
+  <div class="grid-inner">
+    <div class="blog-grid">
+      <a class="blog-card reveal" href="#fuehrungskraefte-bauindustrie" data-cat="bau-immo">
+        <div class="blog-cover img-bauindustrie"><span class="blog-cover-cat">Bau &amp; Immobilien</span></div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">April 2026</div>
+          <h3 class="blog-card-title">Führungskräftemangel in der Bauindustrie – warum klassische Rekrutierung an Grenzen stößt</h3>
+          <p class="blog-card-excerpt">Wie Bauunternehmen heute Bauleiter, Niederlassungsleiter und kaufmännische Geschäftsführer gewinnen – jenseits von Stellenanzeigen.</p>
+          <div class="blog-card-read">Weiterlesen →</div>
+        </div>
+      </a>
+      <a class="blog-card reveal" href="#executive-search-dach" data-cat="executive-search">
+        <div class="blog-cover img-dach"><span class="blog-cover-cat">Executive Search</span></div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">April 2026</div>
+          <h3 class="blog-card-title">Executive Search im DACH-Raum – drei Märkte, drei Mentalitäten</h3>
+          <p class="blog-card-excerpt">Was Deutschland, Österreich und die Schweiz im Top-Management-Recruiting unterscheidet – und warum Pauschallösungen scheitern.</p>
+          <div class="blog-card-read">Weiterlesen →</div>
+        </div>
+      </a>
+      <a class="blog-card reveal" href="#immobilienbranche-wandel" data-cat="bau-immo">
+        <div class="blog-cover img-immobilien"><span class="blog-cover-cat">Bau &amp; Immobilien</span></div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">März 2026</div>
+          <h3 class="blog-card-title">Die Immobilienbranche im Umbruch – welche Profile jetzt gefragt sind</h3>
+          <p class="blog-card-excerpt">ESG, Digitalisierung, Bestandsentwicklung: Wie sich Anforderungsprofile in Projekt- und Asset-Management verändern.</p>
+          <div class="blog-card-read">Weiterlesen →</div>
+        </div>
+      </a>
+      <a class="blog-card reveal" href="#international-executive-search" data-cat="executive-search">
+        <div class="blog-cover img-international"><span class="blog-cover-cat">Executive Search</span></div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">März 2026</div>
+          <h3 class="blog-card-title">Internationaler Executive Search – wenn die Suche an der Grenze nicht endet</h3>
+          <p class="blog-card-excerpt">Cross-Border Recruiting, kulturelle Passung und der Umgang mit globalen Talent-Pools.</p>
+          <div class="blog-card-read">Weiterlesen →</div>
+        </div>
+      </a>
+      <a class="blog-card reveal" href="#fachkraeftemangel-mittelstand" data-cat="branche">
+        <div class="blog-cover img-mittelstand"><span class="blog-cover-cat">Branchenaktuelles</span></div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">Februar 2026</div>
+          <h3 class="blog-card-title">Fachkräftemangel 2026 – Was den deutschen Mittelstand wirklich bewegt</h3>
+          <p class="blog-card-excerpt">Eine nüchterne Bestandsaufnahme – und konkrete Stellhebel jenseits der üblichen Plattitüden.</p>
+          <div class="blog-card-read">Weiterlesen →</div>
+        </div>
+      </a>
+      <a class="blog-card reveal" href="#projektentwickler-2026" data-cat="bau-immo">
+        <div class="blog-cover img-projektentwicklung"><span class="blog-cover-cat">Bau &amp; Immobilien</span></div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">Februar 2026</div>
+          <h3 class="blog-card-title">Projektentwickler nach der Zinswende – neue Profile, neue Anforderungen</h3>
+          <p class="blog-card-excerpt">Wie sich die Rolle des Projektentwicklers verändert hat und welche Kompetenzen heute den Unterschied machen.</p>
+          <div class="blog-card-read">Weiterlesen →</div>
+        </div>
+      </a>
+      <a class="blog-card reveal" href="#diskretion-executive-search" data-cat="executive-search">
+        <div class="blog-cover img-diskretion"><span class="blog-cover-cat">Executive Search</span></div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">Januar 2026</div>
+          <h3 class="blog-card-title">Diskretion als Wettbewerbsvorteil – Warum vertrauliche Suchen den Unterschied machen</h3>
+          <p class="blog-card-excerpt">Warum die besten Top-Management-Besetzungen selten öffentlich werden – und was das für Auftraggeber bedeutet.</p>
+          <div class="blog-card-read">Weiterlesen →</div>
+        </div>
+      </a>
+      <a class="blog-card reveal" href="#esg-baubranche" data-cat="branche">
+        <div class="blog-cover img-esg"><span class="blog-cover-cat">Branchenaktuelles</span></div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">Januar 2026</div>
+          <h3 class="blog-card-title">ESG, CSRD &amp; Co. – Welche neuen Führungsrollen die Regulatorik schafft</h3>
+          <p class="blog-card-excerpt">Sustainability Officer, ESG-Manager, Head of Decarbonization: Wie regulatorischer Druck neue Funktionen entstehen lässt.</p>
+          <div class="blog-card-read">Weiterlesen →</div>
+        </div>
+      </a>
+      <a class="blog-card reveal" href="#interim-management" data-cat="branche">
+        <div class="blog-cover img-interim"><span class="blog-cover-cat">Branchenaktuelles</span></div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">Dezember 2025</div>
+          <h3 class="blog-card-title">Interim Management vs. Festanstellung – Wann welche Lösung wirklich passt</h3>
+          <p class="blog-card-excerpt">Ein nüchterner Vergleich zweier Welten, die sich näher sind, als viele denken.</p>
+          <div class="blog-card-read">Weiterlesen →</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="articles">
+  <div class="articles-inner">
+    <article class="article" id="fuehrungskraefte-bauindustrie">
+      <div class="article-head">
+        <div class="article-cat">Bau &amp; Immobilien</div>
+        <div class="article-meta">April 2026 · 7 Min. Lesezeit</div>
+      </div>
+      <h2 class="article-title">Führungskräftemangel in der Bauindustrie – warum klassische Rekrutierung an Grenzen stößt</h2>
+      <div class="article-body">
+        <p>Die deutsche Bauindustrie steht vor einer paradoxen Situation: Trotz konjunktureller Schwächephasen, eingebrochenen Wohnungsbauzahlen und gestiegener Finanzierungskosten ist der Bedarf an erfahrenen Führungskräften ungebrochen hoch. Bauleiter, Niederlassungsleiter, kaufmännische Geschäftsführer – die Liste der schwer zu besetzenden Positionen wird länger statt kürzer.</p>
+      <p>Wer heute noch glaubt, dass eine Stellenanzeige auf den gängigen Portalen oder ein Aufruf im LinkedIn-Netzwerk ausreicht, um eine vakante Führungsposition zu besetzen, wird zunehmend enttäuscht. Die besten Kandidaten sind in festen Anstellungen, oft mit Bindungen über Bonusprogramme, Firmenwagen oder Beteiligungen. Sie suchen nicht aktiv – sie müssen gefunden und überzeugt werden.</p>
+
+      <h3>Warum die klassische Personalsuche versagt</h3>
+      <p>Drei Faktoren machen die Suche nach Führungskräften in der Bauindustrie heute besonders anspruchsvoll:</p>
+      <ul>
+        <li><strong>Demografischer Wandel:</strong> Eine ganze Generation erfahrener Bauleiter und Geschäftsführer geht in den nächsten zehn Jahren in den Ruhestand. Der Nachwuchs aus den Hochschulen reicht zahlenmäßig nicht aus, um die Lücke zu schließen.</li>
+        <li><strong>Veränderte Erwartungshaltung:</strong> Jüngere Führungskräfte legen Wert auf flexible Arbeitsmodelle, sinnstiftende Projekte und transparente Unternehmenskulturen – Faktoren, die in vielen Bauunternehmen noch nicht selbstverständlich sind.</li>
+        <li><strong>Spezialisierung:</strong> Klassische Generalisten reichen oft nicht mehr. Gefragt sind Profile mit Erfahrung in Sondergebieten wie schlüsselfertigem Hochbau, Tiefbau für Verkehrsinfrastruktur oder schadstoffsanierten Bestandsobjekten.</li>
+      </ul>
+
+      <div class="article-quote">
+        „Die Frage ist nicht mehr, ob ein Kandidat geeignet ist – sondern wie wir ihn überhaupt dazu bringen, uns zuzuhören."
+      </div>
+
+      <h3>Was funktioniert: Direktansprache und Netzwerkarbeit</h3>
+      <p>Erfolgreiche Bauunternehmen setzen heute auf eine Kombination aus Direktansprache, strukturierter Marktrecherche und persönlicher Netzwerkpflege. Executive Search bedeutet in diesem Kontext, nicht zu warten, bis sich Kandidaten bewerben, sondern aktiv den Markt zu kartografieren und gezielt auf Personen zuzugehen, die nicht aktiv suchen, aber offen für Veränderung sind.</p>
+      <p>Wichtig ist dabei die fachliche Tiefe: Wer mit einem erfahrenen Bauleiter spricht, muss verstehen, was BIM, LV-Erstellung und VOB im Alltag bedeuten. Pauschale Standardprozesse aus dem allgemeinen Recruiting scheitern hier oft an mangelnder Branchenkenntnis.</p>
+
+      <h3>Was Bauunternehmen jetzt tun sollten</h3>
+      <p>Konkret empfehlen sich drei Schritte: Erstens eine ehrliche Bestandsaufnahme des eigenen Arbeitgeberprofils. Zweitens die Investition in langfristige Beziehungen statt punktueller Suchaufträge. Und drittens die Bereitschaft, auch ungewöhnliche Profile in Betracht zu ziehen – zum Beispiel Quereinsteiger aus angrenzenden Branchen oder Rückkehrer aus dem Ausland.</p>
+      </div>
+      <a class="article-back" href="#top">↑ Zurück zur Übersicht</a>
+    </article>
+    <article class="article" id="executive-search-dach">
+      <div class="article-head">
+        <div class="article-cat">Executive Search</div>
+        <div class="article-meta">April 2026 · 8 Min. Lesezeit</div>
+      </div>
+      <h2 class="article-title">Executive Search im DACH-Raum – drei Märkte, drei Mentalitäten</h2>
+      <div class="article-body">
+        <p>Wer den DACH-Raum als einheitlichen Wirtschaftsraum betrachtet, übersieht entscheidende Unterschiede. Deutschland, Österreich und die Schweiz teilen zwar die Sprache und vieles an wirtschaftlicher Verflechtung, doch im Top-Management-Recruiting offenbaren sich Mentalitäten und Erwartungen, die so unterschiedlich sind wie die Steuersysteme der drei Länder.</p>
+
+      <h3>Deutschland: Strukturen und Prozesse</h3>
+      <p>Der deutsche Markt für Führungskräfte ist groß, vielschichtig und stark strukturiert. Aufsichtsräte, mitbestimmte Unternehmen und tarifgebundene Vergütungsstrukturen prägen die Verhandlungen – insbesondere bei börsennotierten Konzernen. Im Mittelstand wiederum dominieren oft inhabergeführte Strukturen, in denen die persönliche Chemie zur Eigentümerfamilie wichtiger ist als jede Stellenbeschreibung.</p>
+      <p>Charakteristisch ist die Tendenz zu ausführlichen, manchmal langwierigen Auswahlprozessen mit mehreren Gesprächsrunden, strukturierten Interviews und häufig auch Assessment-Verfahren. Wer Geschwindigkeit erwartet, wird enttäuscht – wer Sorgfalt schätzt, fühlt sich verstanden.</p>
+
+      <h3>Österreich: Persönlichkeit vor Prozess</h3>
+      <p>In Österreich verlaufen Auswahlprozesse traditionell persönlicher und beziehungsorientierter. Die Wirtschaft ist mittelständisch geprägt, viele Unternehmen sind in Familienhand. Netzwerke spielen eine größere Rolle als in Deutschland, und Empfehlungen aus dem persönlichen Umfeld haben oft mehr Gewicht als jede Online-Recherche.</p>
+      <p>Wer in Wien, Salzburg oder Linz Führungskräfte sucht, kommt um den persönlichen Kontakt nicht herum. Telefoninterviews ersetzen hier kein Mittagessen – und das Mittagessen ist nicht selten wichtiger als der formale Bewerbungsprozess.</p>
+
+      <h3>Schweiz: Diskretion und Internationalität</h3>
+      <p>Die Schweiz wiederum ist der internationalste der drei Märkte. Zürich, Genf, Basel und Zug ziehen Führungskräfte aus aller Welt an – getrieben durch internationale Konzerne, Pharma- und Finanzindustrie. Englisch ist Geschäftssprache, Französisch und Italienisch je nach Region selbstverständlich.</p>
+      <p>Was im Schweizer Markt besonders auffällt: ein hohes Maß an Diskretion. Wechsel werden selten öffentlich gemacht. LinkedIn-Profile bleiben oft monatelang unverändert, auch wenn längst neue Positionen angetreten wurden. Wer hier sucht, muss Netzwerke nutzen, die nicht öffentlich sichtbar sind.</p>
+
+      <div class="article-quote">
+        „Ein erfolgreicher Wechsel in München ist kein Garant für Erfolg in Zürich – und umgekehrt."
+      </div>
+
+      <h3>Konsequenzen für die Suche</h3>
+      <p>Wer länderübergreifend sucht, braucht mehr als nur Sprachkenntnisse. Erforderlich ist ein Verständnis für lokale Marktdynamiken, regulatorische Besonderheiten – etwa zur Bewilligung von Arbeitskräften in der Schweiz – und die Bereitschaft, in jedem Land mit unterschiedlichen Methoden zu arbeiten. Eine pauschale „DACH-Strategie" funktioniert in der Praxis selten. Was zählt, sind drei abgestimmte, aber individuelle Vorgehensweisen.</p>
+      </div>
+      <a class="article-back" href="#top">↑ Zurück zur Übersicht</a>
+    </article>
+    <article class="article" id="immobilienbranche-wandel">
+      <div class="article-head">
+        <div class="article-cat">Bau &amp; Immobilien</div>
+        <div class="article-meta">März 2026 · 6 Min. Lesezeit</div>
+      </div>
+      <h2 class="article-title">Die Immobilienbranche im Umbruch – welche Profile jetzt gefragt sind</h2>
+      <div class="article-body">
+        <p>Die Zeiten, in denen sich Wertsteigerungen in der Immobilienwirtschaft fast von selbst einstellten, sind vorbei. Gestiegene Zinsen, Baukostensteigerungen, regulatorische Anforderungen und ein verändertes Mieterverhalten haben die Branche grundlegend verändert. Das wirkt sich unmittelbar auf das Anforderungsprofil von Führungskräften aus.</p>
+
+      <h3>Vom Dealmaker zum Bestandsmanager</h3>
+      <p>Während in den Jahren des Niedrigzinsumfelds primär Profile gefragt waren, die Transaktionen vorantreiben konnten, verschiebt sich der Schwerpunkt heute deutlich Richtung aktives Bestandsmanagement. Asset Manager mit operativer Stärke, Property Manager mit Digitalisierungskompetenz und Projektentwickler mit Erfahrung in Konversionsthemen sind im Kommen.</p>
+
+      <h3>ESG ist keine Mode mehr</h3>
+      <p>Die EU-Taxonomie, die CSRD-Berichtspflichten und die Vorgaben aus der Energieeinsparverordnung haben dazu geführt, dass ESG-Kompetenz in fast jeder Führungsrolle der Immobilienbranche eine Rolle spielt. Das bedeutet konkret: Auch klassische Asset-Manager-Profile werden heute auf ihre Fähigkeit geprüft, Dekarbonisierungspfade zu entwickeln und Sanierungsbudgets über lange Zeiträume zu planen.</p>
+
+      <h3>Digitalisierung wird operativ</h3>
+      <p>Property Technology, kurz PropTech, ist über das Hype-Stadium hinaus. Mieter erwarten digitale Services, Eigentümer fordern Echtzeit-Reporting, und regulatorische Anforderungen verlangen lückenlose Dokumentation. Führungskräfte, die digitale Tools nicht nur dulden, sondern aktiv einsetzen, haben deutliche Wettbewerbsvorteile am Arbeitsmarkt.</p>
+
+      <div class="article-quote">
+        „Der ideale Kandidat von 2026 versteht Cashflow-Modellierung genauso wie CO₂-Bilanzierung."
+      </div>
+
+      <h3>Was das für die Suche bedeutet</h3>
+      <p>Wer heute eine Führungsposition in der Immobilienwirtschaft besetzt, sollte das Anforderungsprofil ehrlich an die neuen Marktrealitäten anpassen. Pure Transaktionsexpertise reicht selten aus. Gefragt sind hybride Profile, die operative Tiefe mit strategischem Weitblick verbinden – und idealerweise mit einem Verständnis für regulatorische Trends, die in den nächsten Jahren weiter an Bedeutung gewinnen werden.</p>
+      </div>
+      <a class="article-back" href="#top">↑ Zurück zur Übersicht</a>
+    </article>
+    <article class="article" id="international-executive-search">
+      <div class="article-head">
+        <div class="article-cat">Executive Search</div>
+        <div class="article-meta">März 2026 · 7 Min. Lesezeit</div>
+      </div>
+      <h2 class="article-title">Internationaler Executive Search – wenn die Suche an der Grenze nicht endet</h2>
+      <div class="article-body">
+        <p>Wer im Top-Management sucht, kommt heute selten umhin, den Suchradius über die eigene Landesgrenze hinaus auszudehnen. Globale Lieferketten, internationale Eigentümerstrukturen und der schiere demografische Druck zwingen Unternehmen, ihre Talent-Pipelines breiter aufzustellen.</p>
+
+      <h3>Die Realität des Cross-Border Recruiting</h3>
+      <p>Ein internationaler Suchauftrag beginnt selten mit der Frage „Wo suchen wir?" – sondern mit „Wer kommt überhaupt in Frage?". Ein Geschäftsführer für eine deutsche Tochter eines französischen Konzerns muss nicht nur fachlich passen, sondern auch in der Lage sein, zwischen unterschiedlichen Unternehmens- und Landeskulturen zu vermitteln. Das ist eine Kompetenz, die sich aus Lebensläufen nur bedingt ablesen lässt.</p>
+
+      <h3>Kulturelle Passung als Erfolgsfaktor</h3>
+      <p>Untersuchungen zur Fluktuation im internationalen Management zeigen seit Jahren das gleiche Bild: Nicht fachliche Defizite sind der häufigste Grund für ein vorzeitiges Scheitern, sondern kulturelle Reibungspunkte. Ein hervorragender Operations Director aus den USA, der die deutsche Konsens- und Mitbestimmungskultur unterschätzt, wird Probleme bekommen – egal wie gut sein Track Record ist.</p>
+
+      <div class="article-quote">
+        „Das beste fachliche Match nützt wenig, wenn die kulturelle Chemie nicht stimmt."
+      </div>
+
+      <h3>Pragmatische Lösungsansätze</h3>
+      <p>Erfolgreiche internationale Suchen setzen auf mehrere Mechanismen:</p>
+      <ul>
+        <li><strong>Strukturierte kulturelle Eignungsdiagnostik:</strong> über die rein fachliche Bewertung hinaus.</li>
+        <li><strong>Realistische Vorgespräche:</strong> Beide Seiten erhalten ein ehrliches Bild des Marktes und der zu erwartenden Herausforderungen.</li>
+        <li><strong>Begleitung in den ersten Monaten:</strong> Onboarding-Coaching reduziert nachweislich die Fluktuationsrate.</li>
+        <li><strong>Lokale Marktkenntnis:</strong> Wer Kandidaten in Madrid sucht, sollte Madrid kennen – nicht nur eine spanische Telefonnummer haben.</li>
+      </ul>
+
+      <h3>Was Unternehmen erwarten dürfen</h3>
+      <p>Internationaler Executive Search ist aufwendiger, langsamer und teurer als eine nationale Suche. Wer das nicht akzeptiert, sollte den Suchradius bewusst einschränken. Wer aber bereit ist, in einen sorgfältigen, mehrstufigen Prozess zu investieren, hat Zugang zu einem Talent-Pool, der für rein nationale Suchen verschlossen bleibt.</p>
+      </div>
+      <a class="article-back" href="#top">↑ Zurück zur Übersicht</a>
+    </article>
+    <article class="article" id="fachkraeftemangel-mittelstand">
+      <div class="article-head">
+        <div class="article-cat">Branchenaktuelles</div>
+        <div class="article-meta">Februar 2026 · 6 Min. Lesezeit</div>
+      </div>
+      <h2 class="article-title">Fachkräftemangel 2026 – Was den deutschen Mittelstand wirklich bewegt</h2>
+      <div class="article-body">
+        <p>Kaum ein Thema wird so oft beschworen und so selten konkret behandelt wie der Fachkräftemangel. Pauschalisierungen helfen wenig. Wer im Maschinenbau am Bodensee einen Konstruktionsleiter sucht, kämpft mit anderen Problemen als ein Logistiker im Ruhrgebiet, der Disponenten benötigt.</p>
+
+      <h3>Drei Trends, die wirklich relevant sind</h3>
+      <p>Aus den Gesprächen mit mittelständischen Unternehmen kristallisieren sich drei Entwicklungen heraus, die 2026 besonders ins Gewicht fallen:</p>
+      <ul>
+        <li><strong>Regionale Konzentration:</strong> In Ballungsräumen mit hohem Lebenskostenniveau wird es immer schwieriger, qualifizierte Mitarbeitende zu binden. Gleichzeitig öffnen sich Chancen für Standorte in der zweiten Reihe – das Allgäu, Ostwestfalen, das Saarland.</li>
+        <li><strong>Bindung statt Beschaffung:</strong> Unternehmen, die bestehende Mitarbeiter halten, sparen die hohen Kosten der Neubesetzung. Investitionen in Weiterbildung und Führungsentwicklung amortisieren sich oft schneller als Recruiting-Kampagnen.</li>
+        <li><strong>Stille Wechsel:</strong> Immer mehr Führungskräfte sind grundsätzlich bereit zum Wechsel, ohne aktiv zu suchen. Wer diese Gruppe erreicht, hat einen entscheidenden Vorteil.</li>
+      </ul>
+
+      <h3>Was tatsächlich hilft</h3>
+      <p>Es gibt keine Patentlösung. Aber es gibt Stellhebel, die in vielen Fällen funktionieren: ein klares, ehrliches Arbeitgeberprofil. Realistische Erwartungen an Vergütung und Benefits – orientiert am tatsächlichen Marktniveau, nicht an Wunschdenken. Und vor allem: ein professioneller, respektvoller Auswahlprozess. Kandidaten sprechen über schlechte Erfahrungen, und das schneller, als HR-Abteilungen reagieren können.</p>
+
+      <div class="article-quote">
+        „Der Mittelstand gewinnt nicht durch das größte Budget – sondern durch die ehrlichsten Versprechen."
+      </div>
+
+      <h3>Ausblick</h3>
+      <p>Der Fachkräftemangel wird nicht verschwinden – aber er wird differenzierter. Wer ihn als pauschales Problem behandelt, wird scheitern. Wer ihn als spezifische Herausforderung für die eigene Branche, Region und Unternehmensgröße versteht, kann gezielt gegensteuern.</p>
+      </div>
+      <a class="article-back" href="#top">↑ Zurück zur Übersicht</a>
+    </article>
+    <article class="article" id="projektentwickler-2026">
+      <div class="article-head">
+        <div class="article-cat">Bau &amp; Immobilien</div>
+        <div class="article-meta">Februar 2026 · 5 Min. Lesezeit</div>
+      </div>
+      <h2 class="article-title">Projektentwickler nach der Zinswende – neue Profile, neue Anforderungen</h2>
+      <div class="article-body">
+        <p>Die Rolle des Projektentwicklers hat sich in den vergangenen drei Jahren fundamental gewandelt. Was früher als Königsdisziplin der Immobilienbranche galt – Grundstückssicherung, Baurechtschaffung, Verkauf an institutionelle Investoren – funktioniert in der bisherigen Form heute oft nicht mehr.</p>
+
+      <h3>Vom Wachstumsmodus zum Risikomanagement</h3>
+      <p>In der Phase niedriger Zinsen war Projektentwicklung vor allem eine Disziplin des Tempos: Wer schneller war, sicherte sich die besten Grundstücke. Heute zählen andere Tugenden. Vorsichtige Kalkulation, belastbare Kostenplanung, robuste Vertragsgestaltung und ein realistischer Blick auf Vermarktungsrisiken sind wichtiger geworden als jede Schnellschuss-Akquise.</p>
+
+      <h3>Was Headhunter heute beobachten</h3>
+      <p>Im Recruiting für Projektentwicklungspositionen zeigen sich klare Verschiebungen:</p>
+      <ul>
+        <li>Stärkere Nachfrage nach Profilen mit kaufmännischer Tiefe – CFOs der Projektgesellschaft sind in vielen Fällen wichtiger als der charismatische Akquisiteur.</li>
+        <li>Erfahrung mit Bestandsentwicklung und Umnutzung wird höher bewertet als reine Neubaukompetenz.</li>
+        <li>Kandidaten mit Stationen bei Bauträgern <em>und</em> Investoren bieten den breiteren Blick und sind besonders gefragt.</li>
+      </ul>
+
+      <div class="article-quote">
+        „Wer 2018 mit Schnelligkeit überzeugt hat, muss 2026 mit Verlässlichkeit überzeugen."
+      </div>
+
+      <h3>Was das für Arbeitgeber bedeutet</h3>
+      <p>Unternehmen, die jetzt Projektentwickler suchen, sollten ihre Erwartungshaltung anpassen. Die besten Kandidaten haben in den vergangenen Jahren gelernt, mit schwierigen Marktbedingungen umzugehen – und sie wissen das. Sie erwarten von Arbeitgebern realistische Projektpipelines, solide Finanzierungsstrukturen und klare Entscheidungswege. Wer mit nebulösen Visionen und unrealistischen Renditeversprechen wirbt, verliert die Besten an die Wettbewerber.</p>
+      </div>
+      <a class="article-back" href="#top">↑ Zurück zur Übersicht</a>
+    </article>
+    <article class="article" id="diskretion-executive-search">
+      <div class="article-head">
+        <div class="article-cat">Executive Search</div>
+        <div class="article-meta">Januar 2026 · 6 Min. Lesezeit</div>
+      </div>
+      <h2 class="article-title">Diskretion als Wettbewerbsvorteil – Warum vertrauliche Suchen den Unterschied machen</h2>
+      <div class="article-body">
+        <p>Die wichtigsten Personalentscheidungen werden selten öffentlich getroffen. Wenn ein Aufsichtsrat einen neuen CEO sucht, ein Familienunternehmen die Nachfolge regelt oder ein Konzern eine Schlüsselposition neu besetzt, ist Diskretion oft wichtiger als jede Reichweite.</p>
+
+      <h3>Warum Stillhalten Wert schafft</h3>
+      <p>Öffentliche Ausschreibungen für Top-Positionen haben einen entscheidenden Nachteil: Sie signalisieren Veränderung – an Mitarbeiter, Kunden, Wettbewerber und Investoren. Gerade in sensiblen Phasen, etwa vor strategischen Neuausrichtungen oder bei laufenden Verhandlungen mit Banken, kann diese Signalwirkung erheblichen Schaden anrichten.</p>
+      <p>Diskrete Suchen erlauben es, Kandidaten zu evaluieren, ohne dass die Vakanz bekannt wird. Sie schützen sowohl die suchende Organisation als auch die Kandidaten, die häufig in festen Anstellungen sind und nicht öffentlich mit einem möglichen Wechsel in Verbindung gebracht werden möchten.</p>
+
+      <h3>Was Diskretion in der Praxis bedeutet</h3>
+      <p>Vertrauliche Suchen erfordern mehrere Schutzmechanismen:</p>
+      <ul>
+        <li>Geheimhaltungsvereinbarungen mit allen Beteiligten.</li>
+        <li>Anonymisierte Projektbeschreibungen in den ersten Gesprächen.</li>
+        <li>Verzicht auf öffentliche Stellenbeschreibungen oder Pressearbeit.</li>
+        <li>Persönliche Treffen statt offener Telefonkonferenzen, wenn sensible Informationen ausgetauscht werden.</li>
+      </ul>
+
+      <div class="article-quote">
+        „Wer Diskretion ernst nimmt, kann sich ihrer nicht einmal rühmen."
+      </div>
+
+      <h3>Wo Diskretion an Grenzen stößt</h3>
+      <p>Auch der diskreteste Prozess kommt irgendwann an den Punkt, an dem Verträge unterzeichnet, Verkündungen vorbereitet und Übergaben geplant werden müssen. Erfahrene Berater begleiten genau diese Phase – mit Kommunikationsplänen, Übergaberegelungen und einer Choreografie, die alle Beteiligten schützt. Diskretion endet nicht mit der Unterschrift. Sie ist ein Versprechen, das auch in den ersten Monaten nach Vertragsabschluss gehalten werden muss.</p>
+      </div>
+      <a class="article-back" href="#top">↑ Zurück zur Übersicht</a>
+    </article>
+    <article class="article" id="esg-baubranche">
+      <div class="article-head">
+        <div class="article-cat">Branchenaktuelles</div>
+        <div class="article-meta">Januar 2026 · 6 Min. Lesezeit</div>
+      </div>
+      <h2 class="article-title">ESG, CSRD &amp; Co. – Welche neuen Führungsrollen die Regulatorik schafft</h2>
+      <div class="article-body">
+        <p>Die regulatorische Welle, die seit 2023 über die europäische Wirtschaft rollt, hinterlässt nicht nur Spuren in Reportingsystemen und Compliance-Prozessen – sie verändert die Organigramme. Funktionen, die vor wenigen Jahren noch unbekannt waren, sind heute Schlüsselpositionen.</p>
+
+      <h3>Welche Rollen jetzt entstehen</h3>
+      <ul>
+        <li><strong>Chief Sustainability Officer (CSO):</strong> Auf C-Level-Ebene angesiedelt, oft direkt der Geschäftsführung berichtend. Verantwortlich für die strategische ESG-Ausrichtung des Gesamtunternehmens.</li>
+        <li><strong>ESG-Manager:</strong> Operativ verantwortlich für die Erhebung, Konsolidierung und Verifizierung der Nachhaltigkeitsdaten – häufig an der Schnittstelle zwischen Controlling und Strategie.</li>
+        <li><strong>Head of Decarbonization:</strong> Steuert konkret die Reduktion des CO₂-Fußabdrucks – ein Profil mit technischem und strategischem Anspruch.</li>
+        <li><strong>CSRD-Reporting Lead:</strong> Spezialisten für die neue europäische Berichterstattung, oft mit Wirtschaftsprüfer-Hintergrund.</li>
+      </ul>
+
+      <h3>Wo die größten Engpässe liegen</h3>
+      <p>Der Markt für ESG-Talente ist eng. Die Zahl der Stellenangebote wächst schneller als die der ausgebildeten Spezialisten. Besonders gefragt sind Quereinsteiger aus Wirtschaftsprüfung, Strategieberatung und – zunehmend – aus dem operativen Geschäft, die sich ESG-Kompetenz nachträglich aufgebaut haben.</p>
+
+      <div class="article-quote">
+        „Die Regulatorik schafft Stellen schneller, als Hochschulen Spezialisten ausbilden können."
+      </div>
+
+      <h3>Empfehlung für Unternehmen</h3>
+      <p>Wer heute eine ESG-Funktion neu besetzt, sollte zwei Dinge gleichzeitig tun: kurzfristig auf erfahrene Spezialisten aus dem externen Markt zugreifen – und langfristig interne Talente entwickeln. Pure Externe Lösungen sind teuer und volatil. Pure interne Aufbauten dauern zu lange. Die Mischung macht den Unterschied.</p>
+      </div>
+      <a class="article-back" href="#top">↑ Zurück zur Übersicht</a>
+    </article>
+    <article class="article" id="interim-management">
+      <div class="article-head">
+        <div class="article-cat">Branchenaktuelles</div>
+        <div class="article-meta">Dezember 2025 · 5 Min. Lesezeit</div>
+      </div>
+      <h2 class="article-title">Interim Management vs. Festanstellung – Wann welche Lösung wirklich passt</h2>
+      <div class="article-body">
+        <p>Die Debatte „Interim oder Festanstellung?" wird oft ideologisch geführt. Dabei lohnt sich ein nüchterner Blick: Beide Modelle haben klare Stärken – und klare Grenzen.</p>
+
+      <h3>Wann Interim die richtige Wahl ist</h3>
+      <ul>
+        <li><strong>Akute Vakanzen:</strong> Wenn eine Schlüsselposition unerwartet frei wird und der Geschäftsbetrieb nicht warten kann.</li>
+        <li><strong>Klar abgegrenzte Projekte:</strong> Restrukturierungen, Carve-outs, M&amp;A-Integrationen oder ERP-Migrationen.</li>
+        <li><strong>Krisensituationen:</strong> Wenn ein erfahrener Sanierer benötigt wird, der schnell entscheiden kann und nicht in interne Politik verstrickt ist.</li>
+        <li><strong>Wissenstransfer:</strong> Wenn erfahrene Profile gebraucht werden, um Nachwuchskräfte einzuarbeiten.</li>
+      </ul>
+
+      <h3>Wann Festanstellung die bessere Lösung ist</h3>
+      <ul>
+        <li><strong>Strategische Langzeitverantwortung:</strong> Wenn Beziehungsaufbau zu Kunden, Lieferanten und Mitarbeitern zentral ist.</li>
+        <li><strong>Kulturelle Verankerung:</strong> Wenn die Position prägend für die Unternehmenskultur sein soll.</li>
+        <li><strong>Nachfolgelinien:</strong> Wenn die Position Teil einer geplanten Entwicklung in Richtung Geschäftsführung ist.</li>
+      </ul>
+
+      <div class="article-quote">
+        „Interim Manager und Festangestellte sind keine Konkurrenten – sie spielen unterschiedliche Positionen."
+      </div>
+
+      <h3>Hybride Modelle gewinnen an Bedeutung</h3>
+      <p>Zunehmend etabliert sich ein dritter Weg: Interim-Lösungen mit der Option auf Festanstellung. Beide Seiten lernen sich kennen, der Druck einer langfristigen Verpflichtung entfällt zunächst. Wenn die Chemie stimmt und die Ergebnisse überzeugen, kann ein Übergang in eine permanente Position erfolgen. Dieses Modell entlastet Personalentscheidungen erheblich – und reduziert Fehlbesetzungsrisiken.</p>
+      </div>
+      <a class="article-back" href="#top">↑ Zurück zur Übersicht</a>
+    </article>
+  </div>
+</section>
+
+<section id="cta">
+  <div class="cta-inner">
+    <div class="cta-eyebrow">Kontakt</div>
+    <h2 class="cta-headline">Sie suchen einen <em>vertraulichen Austausch?</em></h2>
+    <p class="cta-lead">Ob konkrete Vakanz, strategische Personalplanung oder einfach ein erster fachlicher Sparringspartner — wir freuen uns auf das Gespräch.</p>
+    <a href="index.html#kontakt" class="btn-primary">Gespräch anfragen →</a>
+  </div>
+</section>
+
+<footer>
+  <a class="foot-logo" href="index.html">Rupp Schellmann<em>+</em>Partner</a>
+  <div class="foot-copy">© 2026 · Wangen im Allgäu</div>
+  <div class="foot-links">
+    <a href="impressum.html">Impressum</a>
+    <a href="datenschutz.html">Datenschutz</a>
+  </div>
+</footer>
+
+<script>
+  const burger = document.getElementById('burger');
+  const menu = document.getElementById('nav-menu');
+  burger.addEventListener('click', () => {
+    menu.classList.toggle('open');
+    burger.classList.toggle('open');
+  });
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Filter
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const blogCards = document.querySelectorAll('.blog-card');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const filter = btn.dataset.filter;
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      blogCards.forEach(card => {
+        card.classList.toggle('hidden', filter !== 'all' && card.dataset.cat !== filter);
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
